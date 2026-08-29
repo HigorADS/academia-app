@@ -1,7 +1,7 @@
+import Contato from './pages/Contato'
+
 function App() {
-  return (
-    <h1>Academia Fit</h1>
-  )
+  return <Contato />
 }
 
 export default App
