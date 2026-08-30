@@ -1,7 +1,9 @@
-import Contato from './pages/Contato'
+import Login from './pages/Login'
 
 function App() {
-  return <Contato />
+  return (
+    <Login />
+  )
 }
 
 export default App
