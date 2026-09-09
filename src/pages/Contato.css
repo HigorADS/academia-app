@@ -3,82 +3,113 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
-  background-color: #f8fafc;
+  padding: 40px 24px;
+  background-color: #fff0b3;
 }
 
 .contato-card {
   width: 100%;
-  max-width: 520px;
-  padding: 32px;
-  background-color: #ffffff;
-  border-radius: 16px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  max-width: 700px;
 }
 
 .contato-card h1 {
-  margin: 0 0 8px;
-  color: #0f172a;
-  text-align: center;
-  font-size: 28px;
+  margin: 0 0 14px;
+  color: #111111;
+  font-size: 42px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.contato-card h1::first-line {
+  color: #111111;
 }
 
 .contato-card > p {
-  margin: 0 0 24px;
-  color: #64748b;
-  text-align: center;
+  margin: 0 0 42px;
+  color: #77705f;
+  font-size: 18px;
 }
 
 .contato-card form {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
 .contato-card label {
-  color: #1e293b;
-  font-weight: bold;
+  margin-top: 8px;
+  color: #111111;
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .contato-card input,
 .contato-card textarea {
-  margin-bottom: 12px;
-  padding: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #eeeeee;
+  border-radius: 4px;
+  background-color: #ffffff;
+  color: #111111;
   font-family: Arial, sans-serif;
   font-size: 16px;
+  box-sizing: border-box;
+}
+
+.contato-card input {
+  height: 48px;
+}
+
+.contato-card textarea {
+  min-height: 125px;
+  resize: vertical;
+}
+
+.contato-card input::placeholder,
+.contato-card textarea::placeholder {
+  color: #a8a8a8;
 }
 
 .contato-card input:focus,
 .contato-card textarea:focus {
-  outline: 2px solid #22c55e;
-  border-color: #22c55e;
-}
-
-.contato-card textarea {
-  resize: vertical;
+  outline: 2px solid #ed1c24;
+  border-color: #ed1c24;
 }
 
 .contato-card button {
-  margin-top: 8px;
-  padding: 13px;
+  align-self: flex-start;
+  margin-top: 14px;
+  padding: 14px 26px;
   border: none;
-  border-radius: 8px;
-  background-color: #22c55e;
+  border-radius: 4px;
+  background-color: #ed1c24;
   color: #ffffff;
-  font-size: 16px;
-  font-weight: bold;
+  font-size: 15px;
+  font-weight: 800;
   cursor: pointer;
+  text-transform: uppercase;
 }
 
 .contato-card button:hover {
-  background-color: #16a34a;
+  background-color: #c9141b;
 }
 
 .contato-message {
-  margin-top: 20px !important;
+  margin-top: 22px !important;
   margin-bottom: 0 !important;
   color: #15803d !important;
-  font-weight: bold;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .contato-page {
+    padding: 40px 24px;
+  }
+
+  .contato-card h1 {
+    font-size: 32px;
+  }
 }
