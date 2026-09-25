@@ -5,6 +5,7 @@ function Login() {
   const [email, setEmail] = useState('')
   const [senha, setSenha] = useState('')
   const [mensagem, setMensagem] = useState('')
+  const [modoClaro, setModoClaro] = useState(false)
 
   function enviarLogin(event) {
     event.preventDefault()
@@ -17,15 +18,33 @@ function Login() {
     setMensagem('Login demonstrativo realizado com sucesso!')
   }
 
+  function alternarTema() {
+    setModoClaro(!modoClaro)
+  }
+
   return (
-    <main className="login-page">
+    <main className={`login-page ${modoClaro ? 'light-mode' : ''}`}>
+      <button
+        className="theme-button"
+        type="button"
+        onClick={alternarTema}
+        aria-label="Alternar entre modo claro e escuro"
+      >
+        {modoClaro ? '🌙' : '☀️'}
+      </button>
+
       <section className="login-card">
-        <h1>SPARTA</h1>
+        <h1 className="login-logo">
+          SPARTA<span>.</span>
+        </h1>
+
         <h2>Entrar na sua conta</h2>
+
         <p>Acesse sua área de aluno</p>
 
         <form onSubmit={enviarLogin}>
           <label htmlFor="email">E-mail</label>
+
           <input
             id="email"
             type="email"
@@ -35,6 +54,7 @@ function Login() {
           />
 
           <label htmlFor="senha">Senha</label>
+
           <input
             id="senha"
             type="password"
@@ -43,7 +63,9 @@ function Login() {
             onChange={(event) => setSenha(event.target.value)}
           />
 
-          <button type="submit">Entrar</button>
+          <button className="login-button" type="submit">
+            Entrar
+          </button>
         </form>
 
         {mensagem !== '' && (
