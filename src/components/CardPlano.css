@@ -1,19 +1,123 @@
-.card-plano { position: relative; display: flex; flex-direction: column; min-height: 425px; overflow: hidden; background: #fffdf2; border: 1px solid rgba(11,13,11,.14); transition: transform .3s ease, box-shadow .3s ease; }
-.card-plano::after { content: ''; position: absolute; right: -40px; bottom: -70px; width: 160px; height: 160px; border: 20px solid #fff0b6; border-radius: 50%; pointer-events: none; }
-.card-plano:hover { transform: translateY(-8px); box-shadow: 0 18px 35px rgba(11,13,11,.13); }
-.card-plano--destaque { color: #fff8df; background: #0b0d0b; border-color: #f21d2b; box-shadow: 0 14px 32px rgba(11,13,11,.16); }
-.card-plano--destaque::after { border-color: rgba(242,29,43,.35); }
-.card-plano__selo { position: absolute; top: 0; right: 0; padding: 9px 14px; color: #0b0d0b; background: #ffbf18; font-size: 9px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
-.card-plano__topline { display: flex; justify-content: space-between; padding: 21px 24px 0; color: #f21d2b; font-family: 'Barlow Condensed', sans-serif; font-size: 12px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
-.card-plano__destaque .card-plano__topline { color: #ffbf18; }
-.card-plano__conteudo { position: relative; z-index: 1; display: flex; flex: 1; flex-direction: column; padding: 31px 24px 25px; }
-.card-plano__titulo { margin: 0 0 12px; color: inherit; font-family: 'Barlow Condensed', sans-serif; font-size: 32px; font-weight: 800; text-transform: uppercase; }
-.card-plano__preco { display: flex; flex-direction: column; margin: 0 0 26px; color: #f21d2b; font-family: 'Barlow Condensed', sans-serif; font-size: 42px; font-weight: 900; line-height: .9; }
-.card-plano--destaque .card-plano__preco { color: #ffbf18; }
-.card-plano__preco span { margin-top: 8px; color: #76705f; font-family: 'Manrope', sans-serif; font-size: 11px; font-weight: 600; line-height: 1; }
-.card-plano--destaque .card-plano__preco span, .card-plano--destaque .card-plano__beneficios li { color: rgba(255,248,223,.68); }
-.card-plano__beneficios { display: flex; flex-direction: column; gap: 13px; flex: 1; margin: 0 0 25px; padding: 0; list-style: none; }
-.card-plano__beneficios li { position: relative; padding-left: 25px; color: #605b49; font-size: 13px; line-height: 1.35; }
-.card-plano__beneficios li::before { content: '✓'; position: absolute; left: 0; color: #f21d2b; font-weight: 900; }
-.card-plano__botao, .card-modalidade__botao { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; padding: 0 16px; color: #fff8df; background: #f21d2b; border: 0; font-size: 11px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; transition: background .25s ease, color .25s ease; }
-.card-plano__botao:hover { color: #0b0d0b; background: #ffbf18; }
+.card-plano {
+  position: relative;
+
+  width: 100%;
+  max-width: 340px;
+  overflow: hidden;
+
+  background-color: #ffffff;
+  border: 2px solid #080909;
+  border-radius: 8px;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.card-plano:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
+}
+
+.card-plano--destaque {
+  border-color: #ed1c24;
+}
+
+.card-plano__selo {
+  display: block;
+
+  padding: 10px;
+
+  color: #ffffff;
+  background-color: #ed1c24;
+
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.card-plano__conteudo {
+  padding: 28px 24px;
+}
+
+.card-plano__titulo {
+  margin: 0 0 16px;
+
+  color: #080909;
+
+  font-size: 24px;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.card-plano__preco {
+  margin: 0 0 24px;
+
+  color: #ed1c24;
+
+  font-size: 32px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.card-plano__preco span {
+  color: #555555;
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.card-plano__beneficios {
+  min-height: 130px;
+  margin: 0 0 24px;
+  padding: 0;
+
+  list-style: none;
+}
+
+.card-plano__beneficios li {
+  position: relative;
+
+  margin-bottom: 12px;
+  padding-left: 24px;
+
+  color: #444444;
+  font-size: 15px;
+}
+
+.card-plano__beneficios li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+
+  color: #ed1c24;
+  font-weight: 700;
+}
+
+.card-plano__botao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 46px;
+
+  color: #ffffff;
+  background-color: #ed1c24;
+  border: 2px solid #ed1c24;
+  border-radius: 5px;
+
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.card-plano__botao:hover {
+  color: #ffffff;
+  background-color: #080909;
+  border-color: #080909;
+}

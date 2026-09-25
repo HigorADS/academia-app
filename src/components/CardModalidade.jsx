@@ -1,21 +1,35 @@
-import './CardModalidade.css'
+import "./CardModalidade.css";
 
-function CardModalidade({ titulo, descricao, horario, icone, cor, onDetails }) {
-  function verDetalhes() {
-    onDetails?.(`${titulo}: ${horario}. Detalhes enviados para você!`)
-  }
-
+function CardModalidade({
+  titulo,
+  descricao,
+  imagem,
+  textoBotao = "Saiba mais",
+  link = "#",
+}) {
   return (
-    <article className={`card-modalidade card-modalidade--${cor}`}>
-      <div className="card-modalidade__visual"><span>{icone}</span><i aria-hidden="true" /></div>
+    <article className="card-modalidade">
+      {imagem && (
+        <img
+          className="card-modalidade__imagem"
+          src={imagem}
+          alt={`Imagem da modalidade ${titulo}`}
+        />
+      )}
+
       <div className="card-modalidade__conteudo">
-        <div className="card-modalidade__meta"><span>MODALIDADE</span><span>{horario}</span></div>
         <h3 className="card-modalidade__titulo">{titulo}</h3>
-        <p className="card-modalidade__descricao">{descricao}</p>
-        <button className="card-modalidade__botao" type="button" onClick={verDetalhes}>Ver detalhes <span aria-hidden="true">↗</span></button>
+
+        <p className="card-modalidade__descricao">
+          {descricao}
+        </p>
+
+        <a className="card-modalidade__botao" href={link}>
+          {textoBotao}
+        </a>
       </div>
     </article>
-  )
+  );
 }
 
-export default CardModalidade
+export default CardModalidade;
