@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import './Login.css'
 
-function Login() {
-  const [email, setEmail] = useState('')
+function Login({ onLoginSucesso }) {
+  const [usuario, setUsuario] = useState('')
   const [senha, setSenha] = useState('')
   const [mensagem, setMensagem] = useState('')
   const [modoClaro, setModoClaro] = useState(false)
@@ -10,12 +10,22 @@ function Login() {
   function enviarLogin(event) {
     event.preventDefault()
 
-    if (email === '' || senha === '') {
-      setMensagem('Preencha o e-mail e a senha.')
+    if (usuario === '' || senha === '') {
+      setMensagem('Preencha o usuário e a senha.')
       return
     }
 
-    setMensagem('Login demonstrativo realizado com sucesso!')
+    if (usuario === '111' && senha === '111') {
+      onLoginSucesso('dashboard')
+      return
+    }
+
+    if (usuario === 'xxx' && senha === 'xxx') {
+      onLoginSucesso('admin')
+      return
+    }
+
+    setMensagem('Usuário ou senha inválidos.')
   }
 
   function alternarTema() {
@@ -40,17 +50,17 @@ function Login() {
 
         <h2>Entrar na sua conta</h2>
 
-        <p>Acesse sua área de aluno</p>
+        <p>Acesse sua área de aluno ou administrativa</p>
 
         <form onSubmit={enviarLogin}>
-          <label htmlFor="email">E-mail</label>
+          <label htmlFor="usuario">Usuário</label>
 
           <input
-            id="email"
-            type="email"
-            placeholder="Digite seu e-mail"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
+            id="usuario"
+            type="text"
+            placeholder="Digite seu usuário"
+            value={usuario}
+            onChange={(event) => setUsuario(event.target.value)}
           />
 
           <label htmlFor="senha">Senha</label>
@@ -73,7 +83,7 @@ function Login() {
         )}
 
         <p className="login-help">
-          Ainda não possui uma conta? Fale com a academia.
+          Acesso demonstrativo da plataforma Sparta.
         </p>
       </section>
     </main>
