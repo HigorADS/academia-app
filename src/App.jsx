@@ -1,7 +1,7 @@
-import Contato from './pages/Contato'
+import DashboardAluno from './pages/DashboardAluno'
 
-function App( ) {
-  return <Contato />
+function App() {
+  return <DashboardAluno />
 }
 
 export default App
