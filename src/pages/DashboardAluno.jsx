@@ -7,7 +7,7 @@ const treinos = [
   { dia: 'SEX', nome: 'Pernas e core', horario: '17:30', status: 'Próximo' },
 ]
 
-export default function DashboardAluno() {
+export default function DashboardAluno({ onSair }) {
   const [secao, setSecao] = useState('Visão geral')
   const [modoClaro, setModoClaro] = useState(false)
 
@@ -43,6 +43,16 @@ export default function DashboardAluno() {
           <div className="aluno-barra-progresso"><span /></div>
           <small>8 de 12 treinos</small>
         </div>
+
+        <button
+  className="sair-button"
+  type="button"
+  onClick={onSair}
+>
+  Sair
+</button>
+
+
       </aside>
 
       <section className="aluno-conteudo">

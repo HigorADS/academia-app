@@ -11,7 +11,7 @@ const alunosIniciais = [
 
 const secoes = ['Visão geral', 'Alunos', 'Planos', 'Aulas', 'Mensagens']
 
-export default function PainelAdmin() {
+export default function PainelAdmin({ onSair }) {
   const [secao, setSecao] = useState('Visão geral')
   const [alunos, setAlunos] = useState(alunosIniciais)
   const [busca, setBusca] = useState('')
@@ -82,6 +82,14 @@ export default function PainelAdmin() {
             <small>Administrador</small>
           </span>
         </div>
+        <button
+  className="sair-button"
+  type="button"
+  onClick={onSair}
+>
+  Sair
+</button>
+
       </aside>
 
       <section className="admin-principal">

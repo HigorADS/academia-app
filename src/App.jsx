@@ -11,12 +11,17 @@ function App() {
   }
 
   if (telaAtual === 'dashboard') {
-    return <DashboardAluno />
-  }
+  return (
+    <DashboardAluno onSair={() => setTelaAtual('login')} />
+  )
+}
 
-  if (telaAtual === 'admin') {
-    return <PainelAdmin />
-  }
+if (telaAtual === 'admin') {
+  return (
+    <PainelAdmin onSair={() => setTelaAtual('login')} />
+  )
+}
+
 
   return <Login onLoginSucesso={entrarNaArea} />
 }
