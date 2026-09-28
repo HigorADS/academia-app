@@ -96,8 +96,6 @@ export default function PagInicial() {
           <div className="about-image-card">
             <div className="image-box">
               <div className="image-overlay-gradient"></div>
-              <div className="floating-badge-box">
-              </div>
             </div>
           </div>
         </div>
