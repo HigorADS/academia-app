@@ -1,4 +1,4 @@
-import "./CardModalidade.css";
+import "./style.css";
 
 function CardModalidade({
   titulo,

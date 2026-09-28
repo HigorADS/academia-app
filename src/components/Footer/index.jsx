@@ -1,4 +1,4 @@
-import "./Footer.css";
+import "./style.css";
 
 function Footer() {
   return (
@@ -22,8 +22,11 @@ function Footer() {
       </div>
 
       <div className="footer__copyright">
-        © 2026 Academia. Todos os direitos reservados.
+        © 2026 Sparta Fitness. Todos os direitos reservados.
       </div>
+      <p className="footer__educacional">
+        Feito por Uninassau ADS · Para fins educacionais.
+      </p>
     </footer>
   );
 }

@@ -1,4 +1,4 @@
-import "./CardPlano.css";
+import "./style.css";
 
 function CardPlano({
   titulo,
