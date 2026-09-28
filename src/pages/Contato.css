@@ -337,3 +337,23 @@
     font-size: 17px;
   }
 }
+
+.contato-back-button {
+  position: absolute;
+  top: 30px;
+  left: 32px;
+  border: 0;
+  color: #1a1a1a;
+  background: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.contato-back-button:hover { color: #e62e2e; }
+.contato-page.dark-mode .contato-back-button { color: #fdf5e6; }
+.contato-page.dark-mode .contato-back-button:hover { color: #f28c28; }
+
+@media (max-width: 500px) {
+  .contato-back-button { top: 20px; left: 20px; font-size: 12px; }
+}

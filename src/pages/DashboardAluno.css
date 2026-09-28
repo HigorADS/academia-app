@@ -258,3 +258,15 @@
   color: #9298a0;
   font-size: 11px;
 }
+
+.aluno-botao-sair {
+  margin-top: 20px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 6px;
+  color: #fff;
+  background: #ed1c24;
+  cursor: pointer;
+  font-weight: bold;
+}
+.aluno-botao-sair:hover { background: #c9171e; }
