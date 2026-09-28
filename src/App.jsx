@@ -4,4 +4,4 @@ function App() {
   return <DashboardAluno />
 }
 
-export default App
+export default App   
