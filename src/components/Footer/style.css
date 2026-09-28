@@ -71,3 +71,16 @@
   font-size: 12px;
   text-align: center;
 }
+
+
+.footer__links button {
+  border: 0;
+  color: #ffffff;
+  background: transparent;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.footer__links button:hover {
+  color: #ff7a00;
+}
