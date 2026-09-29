@@ -12,21 +12,13 @@ const modalidades = [
 
 function Modalidades({ onDetails }) {
   return (
-    <section className="modalities-section content-section" id="modalidades">
-      <div className="section-heading section-heading-light">
-        <div>
-          <p className="eyebrow"><span className="eyebrow-line" /> Mais movimento</p>
-          <h2>Encontre sua <span>modalidade.</span></h2>
-        </div>
-        <p className="section-intro">Diversas formas de treinar, uma só missão: fazer você se sentir mais forte todos os dias.</p>
-      </div>
-
+    <main className="modalities-page">
       <div className="modalities-grid">
         {modalidades.map((modalidade) => (
           <CardModalidade key={modalidade.titulo} {...modalidade} onDetails={onDetails} />
         ))}
       </div>
-    </section>
+    </main>
   )
 }
 

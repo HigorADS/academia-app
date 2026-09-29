@@ -24,11 +24,12 @@ function CardModalidade({
         <span className="card-modalidade__seta" aria-hidden="true">↗</span>
       </div>
       <div className="card-modalidade__conteudo">
-        <p className="card-modalidade__categoria">MODALIDADE</p>
-        <h3 className="card-modalidade__titulo">{titulo}</h3>
+        <h2 className="card-modalidade__titulo">{titulo}</h2>
         <p className="card-modalidade__descricao">{descricao}</p>
-        <div className="card-modalidade__horario"><span>HORÁRIO</span><strong>{horario}</strong></div>
-        <a className="card-modalidade__botao" href={link} onClick={verDetalhes}>{textoBotao}</a>
+        <strong className="card-modalidade__horario">{horario}</strong>
+        <a className="card-modalidade__botao" href={link} onClick={verDetalhes}>
+          {textoBotao}
+        </a>
       </div>
     </article>
   )

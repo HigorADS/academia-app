@@ -57,25 +57,25 @@ function App() {
 
   if (telaAtual === 'planos') {
     return (
-      <>
+      <div className="catalog-page">
         <button className="app-voltar" type="button" onClick={() => setTelaAtual('home')}>
           ← Voltar para o início
         </button>
         <Planos onChoose={escolherPlano} />
         <Footer onNavigate={navegarPara} />
-      </>
+      </div>
     )
   }
 
   if (telaAtual === 'modalidades') {
     return (
-      <>
+      <div className="catalog-page">
         <button className="app-voltar" type="button" onClick={() => setTelaAtual('home')}>
           ← Voltar para o início
         </button>
         <Modalidades onDetails={verModalidade} />
         <Footer onNavigate={navegarPara} />
-      </>
+      </div>
     )
   }
 

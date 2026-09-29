@@ -1,13 +1,13 @@
 .card-modalidade {
   position: relative;
   display: flex;
-  min-height: 375px;
+  min-height: 0;
   overflow: hidden;
   color: #fff8df;
   background: #171916;
   border: 1px solid rgba(255, 248, 223, 0.13);
-  border-radius: 20px;
-  transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+  border-radius: 18px;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
 }
 
 .card-modalidade::after {
@@ -22,16 +22,16 @@
   box-shadow: 0 0 0 22px rgba(255, 248, 223, 0.025), 0 0 0 44px rgba(255, 248, 223, 0.018);
 }
 
-.card-modalidade:hover { transform: translateY(-7px); background: #20231e; border-color: rgba(255, 155, 61, 0.6); }
+.card-modalidade:hover { transform: translateY(-6px); background: #20231e; border-color: rgba(255, 155, 61, 0.6); }
 .card-modalidade--orange { border-top: 3px solid #ff9b3d; }
 .card-modalidade--yellow { border-top: 3px solid #f6d365; }
 .card-modalidade--red { border-top: 3px solid #ed1c24; }
 
 .card-modalidade__topo {
   position: absolute;
-  top: 25px;
-  right: 25px;
-  left: 25px;
+  top: 22px;
+  right: 24px;
+  left: 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -39,27 +39,66 @@
 
 .card-modalidade__icone {
   display: grid;
-  width: 48px;
-  height: 48px;
+  width: 42px;
+  height: 42px;
   color: #181a16;
   background: #ff9b3d;
   border-radius: 50%;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 900;
   place-items: center;
 }
 
 .card-modalidade--yellow .card-modalidade__icone { background: #f6d365; }
-.card-modalidade--red .card-modalidade__icone { background: #ed1c24; color: #fff8df; }
-.card-modalidade__seta { color: rgba(255, 248, 223, 0.65); font-size: 27px; }
+.card-modalidade--red .card-modalidade__icone { color: #fff8df; background: #ed1c24; }
+.card-modalidade__seta { color: rgba(255, 248, 223, 0.65); font-size: 25px; }
 
-.card-modalidade__conteudo { display: flex; width: 100%; flex-direction: column; padding: 105px 26px 25px; }
-.card-modalidade__categoria { margin: 0 0 10px; color: rgba(255, 248, 223, 0.46); font-size: 10px; font-weight: 900; letter-spacing: 0.18em; }
-.card-modalidade__titulo { margin: 0 0 12px; color: #fff8df; font-size: 27px; font-weight: 800; letter-spacing: -0.04em; }
-.card-modalidade__descricao { min-height: 65px; margin: 0; color: rgba(255, 248, 223, 0.64); font-size: 14px; line-height: 1.55; }
-.card-modalidade__horario { display: grid; gap: 5px; margin: 24px 0 22px; padding: 13px 0; border-top: 1px solid rgba(255, 248, 223, 0.13); border-bottom: 1px solid rgba(255, 248, 223, 0.13); }
-.card-modalidade__horario span { color: rgba(255, 248, 223, 0.42); font-size: 9px; font-weight: 900; letter-spacing: 0.16em; }
-.card-modalidade__horario strong { color: #ff9b3d; font-size: 13px; }
-.card-modalidade__botao { display: inline-flex; align-items: center; justify-content: space-between; margin-top: auto; padding: 0 0 4px; color: #fff8df; border-bottom: 1px solid #ff9b3d; font-size: 11px; font-weight: 900; letter-spacing: 0.12em; text-decoration: none; text-transform: uppercase; transition: color 0.25s ease, border-color 0.25s ease; }
+.card-modalidade__conteudo {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  padding: 88px 24px 24px;
+}
+
+.card-modalidade__titulo {
+  margin: 0 0 10px;
+  color: #fff8df;
+  font-size: 25px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.card-modalidade__descricao {
+  margin: 0 0 18px;
+  color: rgba(255, 248, 223, 0.64);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.card-modalidade__horario {
+  margin-bottom: 22px;
+  padding: 12px 0;
+  color: #ff9b3d;
+  border-top: 1px solid rgba(255, 248, 223, 0.13);
+  border-bottom: 1px solid rgba(255, 248, 223, 0.13);
+  font-size: 13px;
+}
+
+.card-modalidade__botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding: 0 0 4px;
+  color: #fff8df;
+  border-bottom: 1px solid #ff9b3d;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.25s ease, border-color 0.25s ease;
+}
+
 .card-modalidade__botao::after { content: '→'; color: #ff9b3d; font-size: 18px; }
 .card-modalidade__botao:hover { color: #ff9b3d; border-color: #fff8df; }

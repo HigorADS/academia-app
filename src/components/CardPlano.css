@@ -1,15 +1,14 @@
 .card-plano {
   position: relative;
   display: flex;
-  width: 100%;
-  min-height: 495px;
+  min-height: 0;
   overflow: hidden;
   color: #f9f1dc;
   background: linear-gradient(160deg, #22231f 0%, #111210 100%);
   border: 1px solid rgba(255, 248, 223, 0.14);
-  border-radius: 22px;
-  box-shadow: 0 18px 45px rgba(6, 7, 6, 0.16);
-  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  border-radius: 18px;
+  box-shadow: 0 14px 32px rgba(6, 7, 6, 0.14);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .card-plano::before {
@@ -22,30 +21,30 @@
 }
 
 .card-plano:hover {
-  transform: translateY(-8px);
+  transform: translateY(-6px);
   border-color: rgba(255, 143, 42, 0.55);
-  box-shadow: 0 24px 55px rgba(6, 7, 6, 0.28);
+  box-shadow: 0 20px 42px rgba(6, 7, 6, 0.24);
 }
 
 .card-plano--destaque {
   background: linear-gradient(160deg, #3b2418 0%, #171310 100%);
   border-color: #ed1c24;
-  transform: translateY(-12px);
+  transform: translateY(-8px);
 }
 
 .card-plano--destaque::before { opacity: 1; }
-.card-plano--destaque:hover { transform: translateY(-18px); }
+.card-plano--destaque:hover { transform: translateY(-14px); }
 
 .card-plano__selo {
   position: absolute;
-  top: 18px;
-  right: -36px;
-  padding: 7px 42px;
+  top: 16px;
+  right: -38px;
+  padding: 6px 42px;
   color: #171310;
   background: #ff9b3d;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 900;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   transform: rotate(35deg);
 }
@@ -54,44 +53,28 @@
   display: flex;
   width: 100%;
   flex-direction: column;
-  padding: 34px 30px 30px;
-}
-
-.card-plano__numero {
-  margin: 0 0 18px;
-  color: #ff9b3d;
-  font-size: 11px;
-  font-weight: 900;
-  letter-spacing: 0.18em;
+  padding: 30px 28px 26px;
 }
 
 .card-plano__titulo {
-  margin: 0 0 10px;
+  margin: 0 0 18px;
   color: #fff8df;
-  font-size: clamp(23px, 2.4vw, 30px);
+  font-size: clamp(22px, 2.4vw, 29px);
   font-weight: 800;
   letter-spacing: -0.04em;
-}
-
-.card-plano__descricao {
-  min-height: 48px;
-  margin: 0;
-  color: rgba(255, 248, 223, 0.62);
-  font-size: 14px;
-  line-height: 1.55;
 }
 
 .card-plano__preco-wrap {
   display: flex;
   align-items: baseline;
   gap: 8px;
-  margin-top: 28px;
+  margin-bottom: 22px;
 }
 
 .card-plano__preco {
   margin: 0;
   color: #ff9b3d;
-  font-size: 34px;
+  font-size: 32px;
   font-weight: 900;
   letter-spacing: -0.05em;
 }
@@ -101,18 +84,12 @@
   font-size: 12px;
 }
 
-.card-plano__divisor {
-  height: 1px;
-  margin: 22px 0;
-  background: rgba(255, 248, 223, 0.14);
-}
-
 .card-plano__beneficios {
   display: grid;
-  gap: 13px;
-  flex: 1;
+  gap: 12px;
   margin: 0 0 26px;
-  padding: 0;
+  padding: 20px 0 0;
+  border-top: 1px solid rgba(255, 248, 223, 0.14);
   list-style: none;
 }
 
@@ -144,7 +121,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 50px;
+  min-height: 48px;
+  margin-top: auto;
   padding: 0 17px 0 20px;
   color: #fff8df;
   background: #ed1c24;
@@ -163,5 +141,5 @@
 
 @media (max-width: 850px) {
   .card-plano--destaque { transform: none; }
-  .card-plano--destaque:hover { transform: translateY(-8px); }
+  .card-plano--destaque:hover { transform: translateY(-6px); }
 }

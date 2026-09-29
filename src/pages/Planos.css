@@ -1,4 +1,6 @@
-.plans-section {
+.plans-page {
+  min-height: auto;
+  padding: 88px 32px 56px;
   color: #1b1c18;
   background: #fff8df;
 }
@@ -7,19 +9,27 @@
   display: grid;
   max-width: 1160px;
   margin: 0 auto;
-  padding: 8px 0 18px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: stretch;
   gap: 22px;
 }
 
-.plans-section .section-intro { color: rgba(27, 28, 24, 0.62); }
-
 @media (max-width: 900px) {
-  .plans-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .card-plano--destaque { grid-row: 1; }
+  .plans-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-plano--destaque {
+    transform: none;
+  }
 }
 
 @media (max-width: 620px) {
-  .plans-grid { grid-template-columns: 1fr; }
+  .plans-page {
+    padding: 82px 18px 40px;
+  }
+
+  .plans-grid {
+    grid-template-columns: 1fr;
+  }
 }
