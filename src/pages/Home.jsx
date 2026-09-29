@@ -21,6 +21,18 @@ export default function Home({ onNavigate }) {
     onNavigate('login')
   }
 
+  function irParaPlanos(event) {
+    event.preventDefault()
+    fecharMenu()
+    onNavigate('planos')
+  }
+
+  function irParaModalidades(event) {
+    event.preventDefault()
+    fecharMenu()
+    onNavigate('modalidades')
+  }
+
   function irParaSobre(event) {
     event.preventDefault()
     fecharMenu()
@@ -37,8 +49,8 @@ export default function Home({ onNavigate }) {
         <nav className={`nav-menu ${isMenuOpen ? 'active' : ''}`}>
           <a href="#inicio" className="active" onClick={fecharMenu}>INÍCIO</a>
           <a href="#sobre" onClick={irParaSobre}>SOBRE</a>
-          <a href="#servicos" onClick={fecharMenu}>SERVIÇOS</a>
-          <a href="#planos" onClick={fecharMenu}>PLANOS</a>
+          <a href="#servicos" onClick={irParaModalidades}>SERVIÇOS</a>
+          <a href="#planos" onClick={irParaPlanos}>PLANOS</a>
           <a href="#contato" onClick={irParaContato}>CONTATO</a>
           <a href="#login" onClick={irParaLogin}>ENTRAR</a>
         </nav>

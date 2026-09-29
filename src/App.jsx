@@ -2,6 +2,8 @@ import { useState } from 'react'
 import Home from './pages/Home'
 import Login from './pages/Login'
 import Contato from './pages/Contato'
+import Planos from './pages/Planos'
+import Modalidades from './pages/Modalidades'
 import DashboardAluno from './pages/DashboardAluno'
 import PainelAdmin from './pages/PainelAdmin'
 import Footer from './components/Footer'
@@ -22,8 +24,23 @@ function App() {
     setTelaAtual('login')
   }
 
+  function escolherPlano(plano) {
+    window.alert(`Plano escolhido: ${plano.titulo}`)
+  }
+
+  function verModalidade(modalidade) {
+    window.alert(
+      `Modalidade: ${modalidade.titulo}\nHorário: ${modalidade.horario}`,
+    )
+  }
+
   if (telaAtual === 'login') {
-    return <Login onLoginSucesso={entrarNaArea} onVoltar={() => setTelaAtual('home')} />
+    return (
+      <Login
+        onLoginSucesso={entrarNaArea}
+        onVoltar={() => setTelaAtual('home')}
+      />
+    )
   }
 
   if (telaAtual === 'dashboard') {
@@ -35,10 +52,44 @@ function App() {
   }
 
   if (telaAtual === 'contato') {
-    return <><Contato onVoltar={() => setTelaAtual('home')} /><Footer onNavigate={navegarPara} /></>
+    return (
+      <>
+        <Contato onVoltar={() => setTelaAtual('home')} />
+        <Footer onNavigate={navegarPara} />
+      </>
+    )
   }
 
-  return <><Home onNavigate={navegarPara} /><Footer onNavigate={navegarPara} /></>
+  if (telaAtual === 'planos') {
+    return (
+      <>
+        <button className="app-voltar" type="button" onClick={() => setTelaAtual('home')}>
+          ← Voltar para o início
+        </button>
+        <Planos onChoose={escolherPlano} />
+        <Footer onNavigate={navegarPara} />
+      </>
+    )
+  }
+
+  if (telaAtual === 'modalidades') {
+    return (
+      <>
+        <button className="app-voltar" type="button" onClick={() => setTelaAtual('home')}>
+          ← Voltar para o início
+        </button>
+        <Modalidades onDetails={verModalidade} />
+        <Footer onNavigate={navegarPara} />
+      </>
+    )
+  }
+
+  return (
+    <>
+      <Home onNavigate={navegarPara} />
+      <Footer onNavigate={navegarPara} />
+    </>
+  )
 }
 
 export default App

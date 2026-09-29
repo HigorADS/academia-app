@@ -1,0 +1,23 @@
+.modalities-section {
+  color: #fff8df;
+  background: #0b0d0b;
+}
+
+.section-heading-light .section-intro { color: rgba(255, 248, 223, 0.56); }
+
+.modalities-grid {
+  display: grid;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 8px 0 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+@media (max-width: 900px) {
+  .modalities-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 570px) {
+  .modalities-grid { grid-template-columns: 1fr; }
+}
