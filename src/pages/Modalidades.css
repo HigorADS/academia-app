@@ -1,4 +1,5 @@
 .modalities-page {
+  flex: 1;
   min-height: auto;
   padding: 76px 32px 48px;
   color: #fff8df;
