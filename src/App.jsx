@@ -61,10 +61,14 @@ function App() {
   if (telaAtual === 'planos') {
     return (
       <div className={`catalog-page${isLightMode ? ' light-mode' : ''}`}>
-        <CatalogNavbar isLightMode={isLightMode} onNavigate={navegarPara} onToggleTheme={() => setIsLightMode((valor) => !valor)} />
-        <button className="app-voltar" type="button" onClick={() => setTelaAtual('home')}>
-          ← Voltar para o início
-        </button>
+        <div className="catalog-actions">
+          <button className="app-voltar" type="button" onClick={() => setTelaAtual('home')}>
+            ← Voltar para o início
+          </button>
+          <button className="catalog-theme" type="button" onClick={() => setIsLightMode((valor) => !valor)} aria-label="Alternar tema">
+            {isLightMode ? '🌙' : '☀️'}
+          </button>
+        </div>
         <Planos isLightMode={isLightMode} onChoose={escolherPlano} />
         <Footer />
       </div>
@@ -74,10 +78,14 @@ function App() {
   if (telaAtual === 'modalidades') {
     return (
       <div className={`catalog-page${isLightMode ? ' light-mode' : ''}`}>
-        <CatalogNavbar isLightMode={isLightMode} onNavigate={navegarPara} onToggleTheme={() => setIsLightMode((valor) => !valor)} />
-        <button className="app-voltar" type="button" onClick={() => setTelaAtual('home')}>
-          ← Voltar para o início
-        </button>
+        <div className="catalog-actions">
+          <button className="app-voltar" type="button" onClick={() => setTelaAtual('home')}>
+            ← Voltar para o início
+          </button>
+          <button className="catalog-theme" type="button" onClick={() => setIsLightMode((valor) => !valor)} aria-label="Alternar tema">
+            {isLightMode ? '🌙' : '☀️'}
+          </button>
+        </div>
         <Modalidades isLightMode={isLightMode} onDetails={verModalidade} />
         <Footer />
       </div>
