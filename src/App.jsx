@@ -7,6 +7,7 @@ import Modalidades from './pages/Modalidades'
 import DashboardAluno from './pages/DashboardAluno'
 import PainelAdmin from './pages/PainelAdmin'
 import Footer from './components/Footer/index.jsx'
+import CatalogNavbar from './components/CatalogNavbar.jsx'
 import './App.css'
 
 function App() {
@@ -49,6 +50,7 @@ function App() {
   if (telaAtual === 'contato') {
     return (
       <>
+        <CatalogNavbar onNavigate={navegarPara} />
         <Contato onVoltar={() => setTelaAtual('home')} />
         <Footer onNavigate={navegarPara} />
       </>
@@ -58,9 +60,7 @@ function App() {
   if (telaAtual === 'planos') {
     return (
       <div className="catalog-page">
-        <button className="app-voltar" type="button" onClick={() => setTelaAtual('home')}>
-          ← Voltar para o início
-        </button>
+        <CatalogNavbar onNavigate={navegarPara} />
         <Planos onChoose={escolherPlano} />
         <Footer onNavigate={navegarPara} />
       </div>
@@ -70,9 +70,7 @@ function App() {
   if (telaAtual === 'modalidades') {
     return (
       <div className="catalog-page">
-        <button className="app-voltar" type="button" onClick={() => setTelaAtual('home')}>
-          ← Voltar para o início
-        </button>
+        <CatalogNavbar onNavigate={navegarPara} />
         <Modalidades onDetails={verModalidade} />
         <Footer onNavigate={navegarPara} />
       </div>
