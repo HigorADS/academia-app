@@ -3,13 +3,15 @@
 }
 
 .catalog-page {
-  min-height: 0;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
   overflow: hidden;
   background: #0b0d0b;
 }
 
 .catalog-page .footer {
-  margin-top: 0;
+  margin-top: auto;
 }
 
 .app-voltar {
