@@ -4,14 +4,14 @@
 
 .catalog-page {
   display: flex;
-  min-height: 100vh;
+  min-height: 0;
   flex-direction: column;
   overflow: hidden;
   background: #0b0d0b;
 }
 
 .catalog-page .footer {
-  margin-top: auto;
+  margin-top: 0;
 }
 
 .app-voltar {
