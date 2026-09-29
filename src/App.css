@@ -3,8 +3,13 @@
 }
 
 .catalog-page {
-  min-height: 100vh;
+  min-height: 0;
   overflow: hidden;
+  background: #0b0d0b;
+}
+
+.catalog-page .footer {
+  margin-top: 0;
 }
 
 .app-voltar {
