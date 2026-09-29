@@ -50,6 +50,47 @@
   color: #ff9b3d;
 }
 
+.catalog-navbar__theme {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  color: #fff8df;
+  background: #242424;
+  border: 1px solid rgba(255, 248, 223, 0.3);
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 18px;
+  place-items: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.catalog-navbar__theme:hover {
+  border-color: #ff9b3d;
+  transform: rotate(18deg) scale(1.05);
+}
+
+.catalog-page.light-mode .catalog-navbar {
+  background: #fdf5e6;
+  border-bottom-color: rgba(26, 26, 26, 0.14);
+}
+
+.catalog-page.light-mode .catalog-navbar__logo,
+.catalog-page.light-mode .catalog-navbar__links button {
+  color: #1a1a1a;
+}
+
+.catalog-page.light-mode .catalog-navbar__links button:hover,
+.catalog-page.light-mode .catalog-navbar__links button:focus-visible {
+  color: #e62e2e;
+}
+
+.catalog-page.light-mode .catalog-navbar__theme {
+  color: #1a1a1a;
+  background: #ffffff;
+  border-color: #d0c2ae;
+}
+
 @media (max-width: 700px) {
   .catalog-navbar {
     min-height: auto;
@@ -63,5 +104,11 @@
     width: 100%;
     flex-wrap: wrap;
     gap: 8px 18px;
+  }
+
+  .catalog-navbar__theme {
+    position: absolute;
+    top: 18px;
+    right: 20px;
   }
 }

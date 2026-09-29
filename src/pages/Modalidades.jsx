@@ -10,9 +10,9 @@ const modalidades = [
   { titulo: 'Pilates', descricao: 'Consciência corporal, mobilidade e fortalecimento profundo.', horario: 'Sáb · 09h30', icone: '06', cor: 'yellow' },
 ]
 
-function Modalidades({ onDetails }) {
+function Modalidades({ isLightMode, onDetails }) {
   return (
-    <main className="modalities-page">
+    <main className={`modalities-page${isLightMode ? ' light-mode' : ''}`}>
       <div className="modalities-grid">
         {modalidades.map((modalidade) => (
           <CardModalidade key={modalidade.titulo} {...modalidade} onDetails={onDetails} />

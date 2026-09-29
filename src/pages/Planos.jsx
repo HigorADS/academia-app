@@ -23,9 +23,9 @@ const planos = [
   },
 ]
 
-function Planos({ onChoose }) {
+function Planos({ isLightMode, onChoose }) {
   return (
-    <main className="plans-page">
+    <main className={`plans-page${isLightMode ? ' light-mode' : ''}`}>
       <div className="plans-grid">
         {planos.map((plano) => (
           <CardPlano key={plano.titulo} {...plano} onChoose={onChoose} />

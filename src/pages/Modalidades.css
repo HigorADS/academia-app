@@ -1,9 +1,13 @@
 .modalities-page {
-  flex: 1;
   min-height: auto;
   padding: 76px 32px 48px;
   color: #fff8df;
   background: #0b0d0b;
+}
+
+.modalities-page.light-mode {
+  color: #1a1a1a;
+  background: #fdf5e6;
 }
 
 .modalities-grid {

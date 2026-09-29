@@ -4,10 +4,14 @@
 
 .catalog-page {
   display: flex;
-  min-height: 100vh;
+  min-height: 0;
   flex-direction: column;
   overflow: hidden;
   background: #0b0d0b;
+}
+
+.catalog-page.light-mode {
+  background: #fdf5e6;
 }
 
 .catalog-page .footer {
@@ -15,10 +19,9 @@
 }
 
 .app-voltar {
-  position: absolute;
-  z-index: 2;
-  top: 28px;
-  left: 32px;
+  align-self: flex-start;
+  margin: 22px max(32px, calc((100% - 1160px) / 2)) 0;
+  padding: 0;
   border: 0;
   color: #fff8df;
   background: transparent;
@@ -29,4 +32,12 @@
 
 .app-voltar:hover {
   color: #ff9b3d;
+}
+
+.catalog-page.light-mode .app-voltar {
+  color: #1a1a1a;
+}
+
+.catalog-page.light-mode .app-voltar:hover {
+  color: #e62e2e;
 }

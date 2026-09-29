@@ -1,6 +1,6 @@
 import './CatalogNavbar.css'
 
-function CatalogNavbar({ onNavigate }) {
+function CatalogNavbar({ isLightMode, onNavigate, onToggleTheme }) {
   return (
     <header className="catalog-navbar">
       <button className="catalog-navbar__logo" type="button" onClick={() => onNavigate('home')}>
@@ -15,6 +15,10 @@ function CatalogNavbar({ onNavigate }) {
         <button type="button" onClick={() => onNavigate('contato')}>Contato</button>
         <button type="button" onClick={() => onNavigate('login')}>Entrar</button>
       </nav>
+
+      <button className="catalog-navbar__theme" type="button" onClick={onToggleTheme} aria-label="Alternar tema">
+        {isLightMode ? '🌙' : '☀️'}
+      </button>
     </header>
   )
 }

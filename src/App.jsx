@@ -12,6 +12,7 @@ import './App.css'
 
 function App() {
   const [telaAtual, setTelaAtual] = useState('home')
+  const [isLightMode, setIsLightMode] = useState(false)
 
   function navegarPara(tela) {
     setTelaAtual(tela)
@@ -49,38 +50,44 @@ function App() {
 
   if (telaAtual === 'contato') {
     return (
-      <>
-        <CatalogNavbar onNavigate={navegarPara} />
+      <div className={`catalog-page${isLightMode ? ' light-mode' : ''}`}>
+        <CatalogNavbar isLightMode={isLightMode} onNavigate={navegarPara} onToggleTheme={() => setIsLightMode((valor) => !valor)} />
         <Contato onVoltar={() => setTelaAtual('home')} />
-        <Footer onNavigate={navegarPara} />
-      </>
+        <Footer />
+      </div>
     )
   }
 
   if (telaAtual === 'planos') {
     return (
-      <div className="catalog-page">
-        <CatalogNavbar onNavigate={navegarPara} />
-        <Planos onChoose={escolherPlano} />
-        <Footer onNavigate={navegarPara} />
+      <div className={`catalog-page${isLightMode ? ' light-mode' : ''}`}>
+        <CatalogNavbar isLightMode={isLightMode} onNavigate={navegarPara} onToggleTheme={() => setIsLightMode((valor) => !valor)} />
+        <button className="app-voltar" type="button" onClick={() => setTelaAtual('home')}>
+          ← Voltar para o início
+        </button>
+        <Planos isLightMode={isLightMode} onChoose={escolherPlano} />
+        <Footer />
       </div>
     )
   }
 
   if (telaAtual === 'modalidades') {
     return (
-      <div className="catalog-page">
-        <CatalogNavbar onNavigate={navegarPara} />
-        <Modalidades onDetails={verModalidade} />
-        <Footer onNavigate={navegarPara} />
+      <div className={`catalog-page${isLightMode ? ' light-mode' : ''}`}>
+        <CatalogNavbar isLightMode={isLightMode} onNavigate={navegarPara} onToggleTheme={() => setIsLightMode((valor) => !valor)} />
+        <button className="app-voltar" type="button" onClick={() => setTelaAtual('home')}>
+          ← Voltar para o início
+        </button>
+        <Modalidades isLightMode={isLightMode} onDetails={verModalidade} />
+        <Footer />
       </div>
     )
   }
 
   return (
     <>
-      <Home onNavigate={navegarPara} />
-      <Footer onNavigate={navegarPara} />
+      <Home isLightMode={isLightMode} onNavigate={navegarPara} onToggleTheme={() => setIsLightMode((valor) => !valor)} />
+      <Footer />
     </>
   )
 }

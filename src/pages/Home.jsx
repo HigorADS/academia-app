@@ -1,8 +1,7 @@
 import { useState } from 'react'
 import './Home.css'
 
-export default function Home({ onNavigate }) {
-  const [isLightMode, setIsLightMode] = useState(false)
+export default function Home({ onNavigate, isLightMode, onToggleTheme }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   function fecharMenu() {
@@ -55,7 +54,7 @@ export default function Home({ onNavigate }) {
           <a href="#login" onClick={irParaLogin}>ENTRAR</a>
         </nav>
         <div className="header-actions">
-          <button onClick={() => setIsLightMode((valor) => !valor)} className="theme-btn" aria-label="Alternar tema" type="button">
+          <button onClick={onToggleTheme} className="theme-btn" aria-label="Alternar tema" type="button">
             {isLightMode ? '🌙' : '☀️'}
           </button>
         </div>
