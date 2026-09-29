@@ -1,4 +1,7 @@
 .plans-page {
+  display: flex;
+  flex: 1;
+  align-items: center;
   min-height: auto;
   padding: 76px 32px 48px;
   color: #fff8df;
