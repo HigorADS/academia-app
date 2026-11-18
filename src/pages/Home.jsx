@@ -98,6 +98,30 @@ export default function Home({ onNavigate, isLightMode, onToggleTheme }) {
           <div className="about-image-card"><div className="image-box"><div className="image-overlay-gradient" /></div></div>
         </div>
       </section>
+      <section id="servicos" className="home-info-section">
+        <span className="section-subtitle">SERVIÇOS</span>
+        <h2>TREINE COM <span>PROPÓSITO</span></h2>
+        <div className="home-card-grid">
+          <article><h3>Musculação</h3><p>Estrutura completa para evolução de força, resistência e composição corporal.</p></article>
+          <article><h3>Treino personalizado</h3><p>Orientação para transformar objetivos individuais em uma rotina possível.</p></article>
+          <article><h3>Acompanhamento</h3><p>Profissionais preparados para acompanhar sua jornada com segurança.</p></article>
+        </div>
+      </section>
+      <section id="planos" className="home-info-section home-info-section-alt">
+        <span className="section-subtitle">PLANOS</span>
+        <h2>ESCOLHA SEU <span>RITMO</span></h2>
+        <div className="home-card-grid">
+          <article><h3>Plano mensal</h3><p>Flexibilidade para começar sem compromisso de longo prazo.</p><strong>Consulte a equipe</strong></article>
+          <article><h3>Plano trimestral</h3><p>Mais consistência para acompanhar sua evolução ao longo dos meses.</p><strong>Consulte a equipe</strong></article>
+          <article><h3>Plano personalizado</h3><p>Uma proposta alinhada aos seus objetivos e à sua rotina.</p><strong>Consulte a equipe</strong></article>
+        </div>
+      </section>
+      <section id="contato" className="home-info-section home-contact-section">
+        <span className="section-subtitle">CONTATO</span>
+        <h2>PRONTO PARA <span>COMEÇAR?</span></h2>
+        <p>Fale com a equipe Sparta para conhecer a estrutura, os horários e o plano mais adequado para você.</p>
+        <button className="btn btn-primary" type="button" onClick={() => onNavigate('login')}><span>ENTRAR NA ÁREA DO ALUNO</span><div className="btn-glow" /></button>
+      </section>
     </div>
   )
 }
