@@ -1,103 +1,16 @@
-import { useState } from 'react'
+import { BrowserRouter, Link, Navigate, Route, Routes } from 'react-router-dom'
+import { AuthProvider } from './context/AuthContext'
+import ProtectedRoute from './components/ProtectedRoute'
+import ValidationLogin from './pages/ValidationLogin'
+import ValidationRegister from './pages/ValidationRegister'
+import Records from './pages/Records'
+import NewRecord from './pages/NewRecord'
 import Home from './pages/Home'
-import Login from './pages/Login'
-import Contato from './pages/Contato'
-import Planos from './pages/Planos'
-import Modalidades from './pages/Modalidades'
-import DashboardAluno from './pages/DashboardAluno'
-import PainelAdmin from './pages/PainelAdmin'
-import Footer from './components/Footer/index.jsx'
-import CatalogNavbar from './components/CatalogNavbar.jsx'
 import './App.css'
+import './validation.css'
 
-function App() {
-  const [telaAtual, setTelaAtual] = useState('home')
-  const [isLightMode, setIsLightMode] = useState(false)
+function NotFound() { return <main className="page-state"><h1>Página não encontrada</h1><Link to="/">Voltar ao início</Link></main> }
 
-  function navegarPara(tela) {
-    setTelaAtual(tela)
-  }
-
-  function entrarNaArea(tipo) {
-    setTelaAtual(tipo)
-  }
-
-  function sair() {
-    setTelaAtual('login')
-  }
-
-  function escolherPlano(plano) {
-    window.alert(`Plano escolhido: ${plano.titulo}`)
-  }
-
-  function verModalidade(modalidade) {
-    window.alert(
-      `Modalidade: ${modalidade.titulo}\nHorário: ${modalidade.horario}`,
-    )
-  }
-
-  if (telaAtual === 'login') {
-    return <Login onLoginSucesso={entrarNaArea} onVoltar={() => setTelaAtual('home')} />
-  }
-
-  if (telaAtual === 'dashboard') {
-    return <DashboardAluno onSair={sair} />
-  }
-
-  if (telaAtual === 'admin') {
-    return <PainelAdmin onSair={sair} />
-  }
-
-  if (telaAtual === 'contato') {
-    return (
-      <div className={`catalog-page${isLightMode ? ' light-mode' : ''}`}>
-        <CatalogNavbar isLightMode={isLightMode} onNavigate={navegarPara} onToggleTheme={() => setIsLightMode((valor) => !valor)} />
-        <Contato onVoltar={() => setTelaAtual('home')} />
-        <Footer />
-      </div>
-    )
-  }
-
-  if (telaAtual === 'planos') {
-    return (
-      <div className={`catalog-page${isLightMode ? ' light-mode' : ''}`}>
-        <div className="catalog-actions">
-          <button className="app-voltar" type="button" onClick={() => setTelaAtual('home')}>
-            ← Voltar para o início
-          </button>
-          <button className="catalog-theme" type="button" onClick={() => setIsLightMode((valor) => !valor)} aria-label="Alternar tema">
-            {isLightMode ? '🌙' : '☀️'}
-          </button>
-        </div>
-        <Planos isLightMode={isLightMode} onChoose={escolherPlano} />
-        <Footer />
-      </div>
-    )
-  }
-
-  if (telaAtual === 'modalidades') {
-    return (
-      <div className={`catalog-page${isLightMode ? ' light-mode' : ''}`}>
-        <div className="catalog-actions">
-          <button className="app-voltar" type="button" onClick={() => setTelaAtual('home')}>
-            ← Voltar para o início
-          </button>
-          <button className="catalog-theme" type="button" onClick={() => setIsLightMode((valor) => !valor)} aria-label="Alternar tema">
-            {isLightMode ? '🌙' : '☀️'}
-          </button>
-        </div>
-        <Modalidades isLightMode={isLightMode} onDetails={verModalidade} />
-        <Footer />
-      </div>
-    )
-  }
-
-  return (
-    <>
-      <Home isLightMode={isLightMode} onNavigate={navegarPara} onToggleTheme={() => setIsLightMode((valor) => !valor)} />
-      <Footer />
-    </>
-  )
+export default function App() {
+  return <BrowserRouter><AuthProvider><Routes><Route path="/" element={<Home />} /><Route path="/login" element={<ValidationLogin />} /><Route path="/registro" element={<ValidationRegister />} /><Route element={<ProtectedRoute />}><Route path="/registros" element={<Records />} /><Route path="/registros/novo" element={<NewRecord />} /></Route><Route path="/404" element={<NotFound />} /><Route path="*" element={<Navigate to="/404" replace />} /></Routes></AuthProvider></BrowserRouter>
 }
-
-export default App

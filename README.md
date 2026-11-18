@@ -1,108 +1,85 @@
-# Academia App
+# Academia App — Atividade de validação com React Hook Form e Supabase
 
-Aplicação web demonstrativa para gestão e apresentação de uma academia. O projeto foi desenvolvido como atividade prática de **Análise e Desenvolvimento de Sistemas**, com foco na construção de interfaces, organização de componentes e navegação entre áreas de uma plataforma de academia.
+Aplicação React/Vite desenvolvida para a atividade prática de **Validação de Formulários e Tratamento de Erros**. O projeto refatora login e cadastro com React Hook Form, Zod e `zodResolver`, adiciona o fluxo protegido de registros e documenta constraint e RLS no Supabase.
 
-> **Status:** protótipo acadêmico em desenvolvimento. A integração com o Supabase ainda não foi realizada.
+## Tecnologias
 
-## Sobre o projeto
+- React e Vite;
+- React Router;
+- React Hook Form;
+- Zod e `@hookform/resolvers`;
+- Supabase Auth e Supabase Client;
+- Context API;
+- PostgreSQL, constraint e Row Level Security.
 
-O Academia App simula uma plataforma digital para uma academia. A aplicação apresenta diferentes áreas da experiência de uso, incluindo páginas institucionais, planos, modalidades, autenticação demonstrativa e painéis destinados a alunos e administradores.
+## Rotas
 
-Neste momento, as telas funcionam como demonstrações de interface e fluxo de navegação. O projeto ainda não possui persistência de dados, autenticação real ou banco de dados conectado.
+| Rota | Página | Acesso |
+| --- | --- | --- |
+| `/login` | Login validado | Público |
+| `/registro` | Cadastro validado | Público |
+| `/registros` | Listagem de registros | Autenticado |
+| `/registros/novo` | Novo registro | Autenticado |
 
-## Funcionalidades demonstrativas
-
-- Página inicial com apresentação da academia;
-- Navegação entre as páginas da aplicação;
-- Área demonstrativa de cadastro de alunos;
-- Tela de login demonstrativa;
-- Painel demonstrativo do aluno;
-- Painel demonstrativo administrativo;
-- Exibição de planos e benefícios;
-- Exibição de modalidades de treino;
-- Formulário de contato;
-- Componentes reutilizáveis para botões, cards, navegação e rodapé;
-- Layout responsivo para diferentes tamanhos de tela.
-
-## Tecnologias utilizadas
-
-- React;
-- JavaScript;
-- HTML5;
-- CSS3;
-- Vite;
-- ESLint.
-
-## Como executar o projeto
-
-### Pré-requisitos
-
-É necessário ter o **Node.js** e o **npm** instalados no computador.
-
-### Instalação
-
-Clone o repositório e entre na pasta do projeto:
-
-```bash
-git clone https://github.com/HigorADS/academia-app.git
-cd academia-app
-```
-
-Instale as dependências:
+## Como executar
 
 ```bash
 npm install
-```
-
-Inicie o servidor de desenvolvimento:
-
-```bash
+cp .env.example .env
 npm run dev
 ```
 
-Depois, acesse no navegador o endereço informado pelo Vite, normalmente:
+Para usar o Supabase, preencha `.env` com `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`. Nunca coloque service role key, senha ou outro segredo no repositório. Depois, execute `supabase/schema.sql` no SQL Editor do Supabase.
 
-```text
-http://localhost:5173
+Sem variáveis do Supabase, a aplicação entra automaticamente em **modo demonstração local**, permitindo testar as rotas e os formulários sem enviar dados para um servidor. Nesse modo, use `aluno@sparta.com` e `123456` no login.
+
+## Etapa 5 — validação no banco
+
+O arquivo `supabase/schema.sql` cria a tabela `records`, a constraint `records_title_length`, a política de leitura própria e a política de inserção com `WITH CHECK (auth.uid() = user_id)`. O teste fora do formulário é:
+
+```sql
+insert into public.records (user_id, title) values (auth.uid(), 'x');
 ```
 
-## Outros comandos
+Esse comando deve ser rejeitado pela constraint, pois o título tem menos de três caracteres. Uma tentativa de inserir registro com `user_id` de outro usuário deve ser rejeitada pela política RLS de inserção.
 
-Gerar a versão de produção:
+## Respostas às perguntas
+
+### 1. Qual é a vantagem de utilizar o React Hook Form em relação a controlar cada campo com `useState`?
+
+O React Hook Form centraliza o gerenciamento do formulário, reduz o estado manual e evita re-renderizações desnecessárias a cada tecla. Ele também oferece integração direta com validação, estado de envio, erros e valores, deixando os componentes mais simples do que uma implementação baseada em vários estados controlados.
+
+### 2. Qual é o papel do Zod e do `zodResolver`?
+
+O Zod descreve e executa as regras de validação em schemas tipados, como formato de e-mail, tamanho mínimo e confirmação de senha. O `zodResolver` conecta o schema ao React Hook Form, convertendo os erros do Zod para o formato usado em `formState.errors`.
+
+### 3. Por que a validação no front-end não é suficiente para garantir a segurança dos dados?
+
+O código do navegador pode ser alterado ou contornado pelo usuário. Por isso, as regras de segurança precisam ser repetidas no servidor e no banco de dados, usando autenticação, constraints e políticas RLS. A validação no front-end melhora a experiência, mas não é uma barreira de segurança.
+
+### 4. Qual é a diferença entre um erro de validação do formulário e um erro devolvido pelo Supabase?
+
+O erro de validação do formulário ocorre antes do envio, quando os dados não atendem ao schema local. O erro do Supabase ocorre depois da requisição, quando Auth, RLS, constraints ou outras regras do servidor rejeitam a operação. A aplicação transforma os erros técnicos do Supabase em mensagens amigáveis para o usuário.
+
+### 5. Por que o login deve exibir uma mensagem genérica para credenciais inválidas?
+
+Uma mensagem genérica evita revelar se determinado e-mail está cadastrado. Informar que apenas a senha está errada, por exemplo, poderia ajudar alguém a descobrir contas existentes. A interface usa a mensagem “Não foi possível entrar. Confira o e-mail e a senha.”
+
+### 6. Qual é a função das constraints e do `WITH CHECK` do RLS?
+
+A constraint impõe uma regra diretamente no banco, como o tamanho permitido para o título, independentemente do formulário usado. O `WITH CHECK` do RLS valida cada linha inserida ou alterada e, neste projeto, garante que o `user_id` do registro seja igual ao usuário autenticado. Assim, um usuário não consegue inserir dados em nome de outra conta.
+
+## Verificações
 
 ```bash
 npm run build
-```
-
-Executar a verificação do ESLint:
-
-```bash
 npm run lint
 ```
 
-Visualizar a versão de produção localmente:
-
-```bash
-npm run preview
-```
-
-## Próximos passos
-
-- Integrar o Supabase como backend da aplicação;
-- Implementar autenticação real;
-- Criar persistência para alunos, planos e modalidades;
-- Conectar o formulário de contato a um serviço de envio;
-- Desenvolver permissões para alunos e administradores;
-- Substituir os dados demonstrativos por dados obtidos de uma API;
-- Adicionar testes e aprimorar a acessibilidade.
-
-## Observações
-
-Os textos, planos, valores e informações apresentados na interface têm finalidade demonstrativa e acadêmica. O projeto não representa uma oferta comercial real e não deve ser utilizado para coletar dados reais enquanto não houver backend, autenticação e medidas de segurança implementados.
-
 ## Referências
 
-[1]: https://react.dev/ "Documentação oficial do React"
-[2]: https://vite.dev/ "Documentação oficial do Vite"
-[3]: https://supabase.com/docs "Documentação oficial do Supabase"
-[4]: https://docs.github.com/ "Documentação oficial do GitHub"
+- [React Hook Form](https://react-hook-form.com/)
+- [Zod](https://zod.dev/)
+- [Supabase Auth](https://supabase.com/docs/guides/auth)
+- [Supabase Row Level Security](https://supabase.com/docs/guides/database/postgres/row-level-security)
+- [Supabase JavaScript Client](https://supabase.com/docs/reference/javascript/introduction)
