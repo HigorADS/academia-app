@@ -29,9 +29,9 @@ cp .env.example .env
 npm run dev
 ```
 
-Para usar o Supabase, preencha `.env` com `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`. Nunca coloque service role key, senha ou outro segredo no repositório. Depois, execute `supabase/schema.sql` no SQL Editor do Supabase.
+O `.env.example` já contém a URL e a chave **publishable** do projeto gratuito `academia-app`. O cliente também possui esses valores públicos como fallback, portanto o projeto funciona após o clone mesmo sem criar manualmente o `.env`. Nunca coloque secret key, service role key, senha ou outro segredo no repositório. O schema já foi executado no projeto Supabase e permanece documentado em `supabase/schema.sql`.
 
-Sem variáveis do Supabase, a aplicação entra automaticamente em **modo demonstração local**, permitindo testar as rotas e os formulários sem enviar dados para um servidor. Nesse modo, use `aluno@sparta.com` e `123456` no login.
+O login e os registros usam o Supabase real. Para criar uma conta, acesse `/registro`; dependendo da configuração de confirmação de e-mail do projeto, será necessário confirmar o endereço antes do primeiro login.
 
 ## Etapa 5 — validação no banco
 
